@@ -1,78 +1,488 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en" data-active="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Defuse 개인정보처리방침 / Privacy Policy</title>
+<title>Defuse — Privacy Policy / 개인정보처리방침</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
-         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-         line-height: 1.65; color: #1c1c1e; background: #fff; }
-  @media (prefers-color-scheme: dark) { body { color: #e5e5e7; background: #1c1c1e; } }
-  h1 { font-size: 1.5rem; margin: 0 0 4px; }
-  h2 { font-size: 1.15rem; margin: 2rem 0 .4rem; }
-  .muted { color: #8a8a8e; font-size: .9rem; }
-  hr { border: none; border-top: 1px solid #8a8a8e33; margin: 2.5rem 0; }
-  ul { padding-left: 1.2rem; }
-  li { margin: .3rem 0; }
+  :root {
+    color-scheme: light dark;
+    --bg: #f2f2f7;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --head: #000000;
+    --muted: #8e8e93;
+    --divider: #e5e5ea;
+    --accent: #34c759;
+    --bar: rgba(255,255,255,.72);
+    --tile: #0b0b0c;
+    --tile-border: rgba(255,255,255,.14);
+    --shadow: 0 8px 30px rgba(0,0,0,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --text: #e5e5e7;
+      --head: #ffffff;
+      --muted: #8e8e93;
+      --divider: #38383a;
+      --accent: #30d158;
+      --bar: rgba(20,20,22,.72);
+      --tile: #0b0b0c;
+      --tile-border: rgba(255,255,255,.16);
+      --shadow: 0 8px 30px rgba(0,0,0,.5);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ── 상단 앱바 (앱 첫 화면과 같은 시스템 폰트·라지타이틀 톤) ───────────── */
+  .appbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--bar);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 0.5px solid var(--divider);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo {
+    width: 30px; height: 30px; flex: 0 0 auto;
+    border-radius: 7px;
+    box-shadow: inset 0 0 0 0.5px var(--tile-border);
+    display: block;
+  }
+  .wordmark {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;   /* 앱 라지타이틀과 동일 트래킹 */
+    color: var(--head);
+    white-space: nowrap;
+  }
+
+  /* ── 언어 선택기 ─────────────────────────────────────────────── */
+  .lang { position: relative; flex: 0 0 auto; }
+  .lang-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--head);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    border: 0.5px solid var(--divider);
+    border-radius: 980px;
+    padding: 7px 12px;
+    cursor: pointer;
+    line-height: 1;
+    transition: background .15s ease, transform .05s ease;
+  }
+  .lang-btn:hover { background: var(--surface); }
+  .lang-btn:active { transform: scale(.97); }
+  .lang-btn svg { display: block; }
+  .lang-btn .globe { width: 17px; height: 17px; color: var(--muted); }
+  .lang-btn .chev { width: 12px; height: 12px; color: var(--muted); transition: transform .18s ease; }
+  .lang-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .lang-label { max-width: 8.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .lang-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 190px;
+    background: var(--surface);
+    border: 0.5px solid var(--divider);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 6px;
+    margin: 0;
+    list-style: none;
+    opacity: 0;
+    transform: translateY(-6px) scale(.98);
+    transform-origin: top right;
+    pointer-events: none;
+    transition: opacity .16s ease, transform .16s ease;
+  }
+  .lang-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+  .lang-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: none;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 12px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .lang-item:hover { background: color-mix(in srgb, var(--muted) 16%, transparent); }
+  .lang-item .check { width: 18px; height: 18px; color: var(--accent); opacity: 0; flex: 0 0 auto; }
+  .lang-item[aria-selected="true"] { font-weight: 600; }
+  .lang-item[aria-selected="true"] .check { opacity: 1; }
+
+  /* ── 본문 ───────────────────────────────────────────────────── */
+  main { max-width: 720px; margin: 0 auto; padding: 20px 18px 72px; }
+  article { animation: fade .28s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  /* 활성 언어 하나만 표시 — 기본값 <html data-active="en">(영어). JS 없이도 영어만 보인다(플래시·전체나열 방지). */
+  html[data-active] main article { display: none; }
+  html[data-active="ko"] article[data-lang="ko"],
+  html[data-active="en"] article[data-lang="en"],
+  html[data-active="ja"] article[data-lang="ja"],
+  html[data-active="es"] article[data-lang="es"],
+  html[data-active="fr"] article[data-lang="fr"],
+  html[data-active="zhHant"] article[data-lang="zhHant"],
+  html[data-active="de"] article[data-lang="de"] { display: block; }
+
+  h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.4px; color: var(--head); margin: 8px 0 4px; }
+  h2 { font-size: 1.12rem; font-weight: 600; color: var(--head); margin: 2rem 0 .4rem; }
+  p { margin: .4rem 0; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  strong { font-weight: 600; color: var(--head); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
 </style>
+<script>
+  // <head>에서 페인트 전에 실행 — 저장된 선택이 있으면 적용, 없으면 기본 영어(data-active="en" 유지).
+  // 브라우저 언어 자동 감지는 하지 않는다(요청: 기본 영어 + 선택기로 전환).
+  (function () {
+    try {
+      var saved = localStorage.getItem('defuse_lang');
+      var ok = ['ko', 'en', 'ja', 'es', 'fr', 'zhHant', 'de'];
+      if (saved && ok.indexOf(saved) >= 0) document.documentElement.setAttribute('data-active', saved);
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 
-<h1>Defuse 개인정보처리방침</h1>
-<p class="muted">최종 업데이트: 2026년 7월 8일</p>
+<header class="appbar">
+  <div class="brand">
+    <!-- Defuse 로고(런처 아이콘 'D' 글리프) — obsidian 타일 위 흰 D -->
+    <svg class="logo" viewBox="0 0 108 108" aria-hidden="true">
+      <rect width="108" height="108" rx="24" fill="var(--tile)"/>
+      <path fill="#ffffff" fill-rule="evenodd"
+        d="M44,36.67 L55.33,36.67 A15.33,17.33 0 0 1 55.33,71.33 L44,71.33 Q41.33,71.33 41.33,68.67 L41.33,39.33 Q41.33,36.67 44,36.67 Z M47.33,40.67 L55.33,40.67 A11.33,13.33 0 0 1 55.33,67.33 L47.33,67.33 Q45.33,67.33 45.33,65.33 L45.33,42.67 Q45.33,40.67 47.33,40.67 Z"/>
+    </svg>
+    <span class="wordmark">Defuse</span>
+  </div>
 
-<p>Defuse(이하 “본 앱”)는 사용자의 개인정보를 어떤 형태로도 수집하지 않도록 설계되었습니다.</p>
+  <div class="lang">
+    <button id="langBtn" class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+      <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke-linecap="round"/>
+      </svg>
+      <span class="lang-label" id="langLabel">English</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <ul id="langMenu" class="lang-menu" role="listbox" aria-label="Select language"></ul>
+  </div>
+</header>
 
-<h2>1. 수집하는 정보</h2>
-<p>없음. 본 앱은 어떠한 개인정보나 기기 정보도 <strong>수집·서버 저장·전송·공유하지 않습니다.</strong> 계정 로그인, 네트워크 통신, 광고, 분석 도구가 전혀 없습니다.</p>
+<main id="content">
 
-<h2>2. 데이터 저장</h2>
-<p>사용자가 만든 알람과 설정은 <strong>오직 사용자 기기 내부에만</strong> 저장되며, 앱을 삭제하면 함께 제거됩니다. 개발자는 이 데이터에 접근할 수 없습니다.</p>
+  <!-- ═══════════════ 한국어 ═══════════════ -->
+  <article data-lang="ko" lang="ko">
+    <h1>Defuse 개인정보처리방침</h1>
+    <p class="muted">최종 업데이트: 2026년 7월 11일</p>
+    <p>Defuse(이하 “본 앱”)는 사용자의 개인정보를 어떤 형태로도 수집하지 않도록 설계되었습니다.</p>
 
-<h2>3. 백업</h2>
-<p>본 앱은 안드로이드의 기본 자동 백업 기능을 사용할 수 있습니다. 이 경우 알람·설정이 사용자 본인의 Google 계정(Google Drive 백업)에 백업될 수 있으며, 이는 Android/Google이 처리하는 것으로 개발자는 접근 권한이 없습니다.</p>
+    <h2>1. 수집하는 정보</h2>
+    <p>없음. 본 앱은 어떠한 개인정보나 기기 정보도 <strong>수집·서버 저장·전송·공유하지 않습니다.</strong> 계정 로그인, 네트워크 통신, 광고, 분석 도구가 전혀 없습니다.</p>
 
-<h2>4. 권한</h2>
-<p>본 앱이 요청하는 권한(정확한 알람, 알림, 전체 화면 표시, 포그라운드 서비스, 재부팅 후 재등록, 진동, 방해 금지 접근, 다른 앱 위에 표시)은 <strong>오직 알람 기능 제공을 위한 것</strong>이며 개인정보 수집에 사용되지 않습니다.</p>
+    <h2>2. 데이터 저장</h2>
+    <p>사용자가 만든 알람과 설정은 <strong>오직 사용자 기기 내부에만</strong> 저장되며, 앱을 삭제하면 함께 제거됩니다. 개발자는 이 데이터에 접근할 수 없습니다.</p>
 
-<h2>5. 아동</h2>
-<p>본 앱은 만 13세 미만 아동을 대상으로 하지 않습니다.</p>
+    <h2>3. 백업</h2>
+    <p>본 앱은 안드로이드의 기본 자동 백업 기능을 사용할 수 있습니다. 이 경우 알람·설정이 사용자 본인의 Google 계정(Google Drive 백업)에 백업될 수 있으며, 이는 Android/Google이 처리하는 것으로 개발자는 접근 권한이 없습니다.</p>
 
-<h2>6. 방침 변경</h2>
-<p>본 방침이 변경되면 이 페이지에서 업데이트합니다.</p>
+    <h2>4. 권한</h2>
+    <p>본 앱이 요청하는 권한(정확한 알람, 알림, 전체 화면 표시, 포그라운드 서비스, 재부팅 후 재등록, 진동, 방해 금지 접근, 다른 앱 위에 표시)은 <strong>오직 알람 기능 제공을 위한 것</strong>이며 개인정보 수집에 사용되지 않습니다.</p>
 
-<h2>7. 문의</h2>
-<p>개인정보 관련 문의: <a href="mailto:dscscost@gmail.com">dscscost@gmail.com</a></p>
+    <h2>5. 어린이 개인정보</h2>
+    <p>본 앱은 어린이를 포함한 전 연령이 이용할 수 있습니다. 본 앱은 계정 로그인·네트워크 통신·광고·분석 도구가 없으며, 어린이를 비롯한 누구의 개인정보도 수집·저장·전송·공유하지 않습니다. 따라서 본 앱은 어린이로부터 어떠한 개인정보도 수집하지 않습니다.</p>
 
-<hr>
+    <h2>6. 방침 변경</h2>
+    <p>본 방침이 변경되면 이 페이지에서 업데이트합니다.</p>
 
-<h1>Defuse Privacy Policy</h1>
-<p class="muted">Last updated: July 8, 2026</p>
+    <h2>7. 문의</h2>
+    <p>개인정보 관련 문의: <a href="mailto:dscscost@gmail.com">dscscost@gmail.com</a></p>
+  </article>
 
-<p>Defuse (“the App”) is designed so that it collects no personal information of any kind.</p>
+  <!-- ═══════════════ English ═══════════════ -->
+  <article data-lang="en" lang="en">
+    <h1>Defuse Privacy Policy</h1>
+    <p class="muted">Last updated: July 11, 2026</p>
+    <p>Defuse (“the App”) is designed so that it collects no personal information of any kind.</p>
 
-<h2>1. Information We Collect</h2>
-<p>None. The App does <strong>not collect, store on any server, transmit, or share</strong> any personal or device information. There is no account sign-in, no network communication, no advertising, and no analytics.</p>
+    <h2>1. Information We Collect</h2>
+    <p>None. The App does <strong>not collect, store on any server, transmit, or share</strong> any personal or device information. There is no account sign-in, no network communication, no advertising, and no analytics.</p>
 
-<h2>2. Data Storage</h2>
-<p>The alarms and settings you create are stored <strong>only on your device</strong> and are removed when you uninstall the App. The developer has no access to this data.</p>
+    <h2>2. Data Storage</h2>
+    <p>The alarms and settings you create are stored <strong>only on your device</strong> and are removed when you uninstall the App. The developer has no access to this data.</p>
 
-<h2>3. Backup</h2>
-<p>The App may use Android’s built-in auto-backup. In that case your alarms and settings may be backed up to your own Google account (Google Drive backup). This is handled by Android/Google; the developer has no access to it.</p>
+    <h2>3. Backup</h2>
+    <p>The App may use Android’s built-in auto-backup. In that case your alarms and settings may be backed up to your own Google account (Google Drive backup). This is handled by Android/Google; the developer has no access to it.</p>
 
-<h2>4. Permissions</h2>
-<p>The permissions the App requests (exact alarms, notifications, full-screen display, foreground service, re-registration after reboot, vibration, Do Not Disturb access, display over other apps) are used <strong>solely to provide alarm functionality</strong> and are never used to collect personal information.</p>
+    <h2>4. Permissions</h2>
+    <p>The permissions the App requests (exact alarms, notifications, full-screen display, foreground service, re-registration after reboot, vibration, Do Not Disturb access, and display over other apps) are used <strong>solely to provide alarm functionality</strong> and are never used to collect personal information.</p>
 
-<h2>5. Children</h2>
-<p>The App is not directed to children under 13.</p>
+    <h2>5. Children’s Privacy</h2>
+    <p>The App is suitable for all ages, including children. The App has no account sign-in, network communication, advertising, or analytics, and it does not collect, store, transmit, or share personal information from anyone, including children. Accordingly, the App does not collect any personal information from children.</p>
 
-<h2>6. Changes</h2>
-<p>If this policy changes, we will update this page.</p>
+    <h2>6. Changes</h2>
+    <p>If this policy changes, we will update this page.</p>
 
-<h2>7. Contact</h2>
-<p>For privacy questions: <a href="mailto:dscscost@gmail.com">dscscost@gmail.com</a></p>
+    <h2>7. Contact</h2>
+    <p>For privacy questions: <a href="mailto:dscscost@gmail.com">dscscost@gmail.com</a></p>
+  </article>
+
+  <!-- ═══════════════ 日本語 ═══════════════ -->
+  <article data-lang="ja" lang="ja">
+    <h1>Defuse プライバシーポリシー</h1>
+    <p class="muted">最終更新日: 2026年7月11日</p>
+    <p>Defuse（以下「本アプリ」）は、いかなる形でもユーザーの個人情報を収集しないように設計されています。</p>
+
+    <h2>1. 収集する情報</h2>
+    <p>なし。本アプリは、個人情報や端末情報を一切<strong>収集・サーバー保存・送信・共有しません。</strong>アカウントログイン、ネットワーク通信、広告、分析ツールは一切ありません。</p>
+
+    <h2>2. データの保存</h2>
+    <p>ユーザーが作成したアラームと設定は<strong>ユーザーの端末内にのみ</strong>保存され、アプリを削除すると一緒に削除されます。開発者はこのデータにアクセスできません。</p>
+
+    <h2>3. バックアップ</h2>
+    <p>本アプリは Android の標準の自動バックアップ機能を使用する場合があります。その場合、アラームと設定がユーザーご自身の Google アカウント（Google ドライブのバックアップ）にバックアップされることがあります。これは Android／Google が処理するもので、開発者はアクセスできません。</p>
+
+    <h2>4. 権限</h2>
+    <p>本アプリが要求する権限（正確なアラーム、通知、全画面表示、フォアグラウンドサービス、再起動後の再登録、バイブレーション、サイレント モードへのアクセス、他のアプリの上に表示）は、<strong>アラーム機能を提供するためだけ</strong>のものであり、個人情報の収集には使用されません。</p>
+
+    <h2>5. お子様の個人情報</h2>
+    <p>本アプリは、お子様を含むすべての年齢の方がご利用いただけます。本アプリにはアカウントログイン、ネットワーク通信、広告、分析ツールがなく、お子様を含むいかなる利用者からも個人情報を収集・保存・送信・共有しません。したがって、本アプリはお子様から個人情報を一切収集しません。</p>
+
+    <h2>6. ポリシーの変更</h2>
+    <p>本ポリシーが変更された場合は、このページで更新します。</p>
+
+    <h2>7. お問い合わせ</h2>
+    <p>プライバシーに関するお問い合わせ: <a href="mailto:dscscost@gmail.com">dscscost@gmail.com</a></p>
+  </article>
+
+  <!-- ═══════════════ Español ═══════════════ -->
+  <article data-lang="es" lang="es">
+    <h1>Política de Privacidad de Defuse</h1>
+    <p class="muted">Última actualización: 11 de julio de 2026</p>
+    <p>Defuse («la App») está diseñada para no recopilar ningún tipo de información personal.</p>
+
+    <h2>1. Información que recopilamos</h2>
+    <p>Ninguna. La App <strong>no recopila, no almacena en ningún servidor, no transmite ni comparte</strong> ninguna información personal ni del dispositivo. No hay inicio de sesión, ni comunicación de red, ni publicidad, ni herramientas de análisis.</p>
+
+    <h2>2. Almacenamiento de datos</h2>
+    <p>Las alarmas y los ajustes que creas se guardan <strong>únicamente en tu dispositivo</strong> y se eliminan al desinstalar la App. El desarrollador no tiene acceso a estos datos.</p>
+
+    <h2>3. Copia de seguridad</h2>
+    <p>La App puede usar la copia de seguridad automática integrada de Android. En ese caso, tus alarmas y ajustes pueden respaldarse en tu propia cuenta de Google (copia de seguridad de Google Drive). Esto lo gestiona Android/Google; el desarrollador no tiene acceso.</p>
+
+    <h2>4. Permisos</h2>
+    <p>Los permisos que solicita la App (alarmas exactas, notificaciones, pantalla completa, servicio en primer plano, reprogramación tras reiniciar, vibración, acceso al modo No molestar y mostrar sobre otras apps) se usan <strong>únicamente para ofrecer la funcionalidad de alarma</strong> y nunca para recopilar información personal.</p>
+
+    <h2>5. Privacidad de los menores</h2>
+    <p>La App es adecuada para todas las edades, incluidos los niños. La App no tiene inicio de sesión, comunicación de red, publicidad ni herramientas de análisis, y no recopila, almacena, transmite ni comparte información personal de nadie, incluidos los niños. Por lo tanto, la App no recopila ninguna información personal de los niños.</p>
+
+    <h2>6. Cambios</h2>
+    <p>Si esta política cambia, actualizaremos esta página.</p>
+
+    <h2>7. Contacto</h2>
+    <p>Para consultas sobre privacidad: <a href="mailto:dscscost@gmail.com">dscscost@gmail.com</a></p>
+  </article>
+
+  <!-- ═══════════════ Français ═══════════════ -->
+  <article data-lang="fr" lang="fr">
+    <h1>Politique de confidentialité de Defuse</h1>
+    <p class="muted">Dernière mise à jour : 11 juillet 2026</p>
+    <p>Defuse (« l’application ») est conçue pour ne collecter aucune information personnelle.</p>
+
+    <h2>1. Informations que nous collectons</h2>
+    <p>Aucune. L’application <strong>ne collecte, ne stocke sur aucun serveur, ne transmet ni ne partage</strong> aucune information personnelle ou relative à l’appareil. Il n’y a ni connexion à un compte, ni communication réseau, ni publicité, ni outil d’analyse.</p>
+
+    <h2>2. Stockage des données</h2>
+    <p>Les alarmes et les réglages que vous créez sont enregistrés <strong>uniquement sur votre appareil</strong> et sont supprimés lorsque vous désinstallez l’application. Le développeur n’a pas accès à ces données.</p>
+
+    <h2>3. Sauvegarde</h2>
+    <p>L’application peut utiliser la sauvegarde automatique intégrée d’Android. Dans ce cas, vos alarmes et réglages peuvent être sauvegardés sur votre propre compte Google (sauvegarde Google Drive). Cela est géré par Android/Google ; le développeur n’y a pas accès.</p>
+
+    <h2>4. Autorisations</h2>
+    <p>Les autorisations demandées par l’application (alarmes exactes, notifications, affichage plein écran, service au premier plan, reprogrammation après redémarrage, vibration, accès au mode Ne pas déranger et affichage par-dessus les autres applications) servent <strong>uniquement à fournir la fonction d’alarme</strong> et ne sont jamais utilisées pour collecter des informations personnelles.</p>
+
+    <h2>5. Confidentialité des enfants</h2>
+    <p>L’application convient à tous les âges, y compris aux enfants. L’application ne comporte ni connexion à un compte, ni communication réseau, ni publicité, ni outil d’analyse, et elle ne collecte, ne stocke, ne transmet ni ne partage aucune information personnelle de qui que ce soit, y compris des enfants. Par conséquent, l’application ne collecte aucune information personnelle auprès des enfants.</p>
+
+    <h2>6. Modifications</h2>
+    <p>Si cette politique change, nous mettrons à jour cette page.</p>
+
+    <h2>7. Contact</h2>
+    <p>Pour toute question relative à la confidentialité : <a href="mailto:dscscost@gmail.com">dscscost@gmail.com</a></p>
+  </article>
+
+  <!-- ═══════════════ 繁體中文 ═══════════════ -->
+  <article data-lang="zhHant" lang="zh-Hant">
+    <h1>Defuse 隱私權政策</h1>
+    <p class="muted">最後更新：2026 年 7 月 11 日</p>
+    <p>Defuse（以下稱「本應用程式」）在設計上不會以任何形式收集使用者的個人資料。</p>
+
+    <h2>1. 我們收集的資訊</h2>
+    <p>無。本應用程式<strong>不會收集、不會儲存於任何伺服器、不會傳輸或分享</strong>任何個人或裝置資訊。沒有帳號登入、網路通訊、廣告或分析工具。</p>
+
+    <h2>2. 資料儲存</h2>
+    <p>您建立的鬧鐘與設定<strong>僅儲存在您的裝置中</strong>，並會在您解除安裝本應用程式時一併移除。開發者無法存取這些資料。</p>
+
+    <h2>3. 備份</h2>
+    <p>本應用程式可能會使用 Android 內建的自動備份功能。在此情況下，您的鬧鐘與設定可能會備份至您自己的 Google 帳戶（Google 雲端硬碟備份）。此程序由 Android／Google 處理，開發者無法存取。</p>
+
+    <h2>4. 權限</h2>
+    <p>本應用程式要求的權限（精確鬧鐘、通知、全螢幕顯示、前景服務、重新開機後重新註冊、震動、零打擾模式存取，以及顯示在其他應用程式上層）<strong>僅用於提供鬧鐘功能</strong>，絕不會用於收集個人資料。</p>
+
+    <h2>5. 兒童隱私權</h2>
+    <p>本應用程式適合包含兒童在內的所有年齡層使用。本應用程式沒有帳號登入、網路通訊、廣告或分析工具，且不會收集、儲存、傳輸或分享任何人（包含兒童）的個人資料。因此，本應用程式不會收集兒童的任何個人資料。</p>
+
+    <h2>6. 政策變更</h2>
+    <p>若本政策有所變更，我們將於本頁面更新。</p>
+
+    <h2>7. 聯絡方式</h2>
+    <p>隱私權相關問題請洽：<a href="mailto:dscscost@gmail.com">dscscost@gmail.com</a></p>
+  </article>
+
+  <!-- ═══════════════ Deutsch ═══════════════ -->
+  <article data-lang="de" lang="de">
+    <h1>Defuse Datenschutzerklärung</h1>
+    <p class="muted">Zuletzt aktualisiert: 11. Juli 2026</p>
+    <p>Defuse („die App“) ist so konzipiert, dass sie keinerlei personenbezogene Daten erfasst.</p>
+
+    <h2>1. Erfasste Daten</h2>
+    <p>Keine. Die App <strong>erfasst keine, speichert auf keinem Server, übermittelt und teilt keine</strong> personenbezogenen oder Gerätedaten. Es gibt keine Kontoanmeldung, keine Netzwerkkommunikation, keine Werbung und keine Analysetools.</p>
+
+    <h2>2. Datenspeicherung</h2>
+    <p>Die von Ihnen erstellten Alarme und Einstellungen werden <strong>ausschließlich auf Ihrem Gerät</strong> gespeichert und beim Deinstallieren der App entfernt. Der Entwickler hat keinen Zugriff auf diese Daten.</p>
+
+    <h2>3. Sicherung</h2>
+    <p>Die App kann die integrierte automatische Sicherung von Android verwenden. In diesem Fall können Ihre Alarme und Einstellungen in Ihrem eigenen Google-Konto (Google Drive-Sicherung) gesichert werden. Dies wird von Android/Google abgewickelt; der Entwickler hat darauf keinen Zugriff.</p>
+
+    <h2>4. Berechtigungen</h2>
+    <p>Die von der App angeforderten Berechtigungen (exakte Alarme, Benachrichtigungen, Vollbildanzeige, Vordergrunddienst, erneute Registrierung nach dem Neustart, Vibration, Zugriff auf „Nicht stören“ sowie Anzeige über anderen Apps) dienen <strong>ausschließlich der Bereitstellung der Alarmfunktion</strong> und werden niemals zur Erfassung personenbezogener Daten verwendet.</p>
+
+    <h2>5. Datenschutz für Kinder</h2>
+    <p>Die App ist für alle Altersgruppen einschließlich Kinder geeignet. Die App verfügt über keine Kontoanmeldung, keine Netzwerkkommunikation, keine Werbung und keine Analysetools und erfasst, speichert, übermittelt oder teilt keine personenbezogenen Daten von irgendjemandem, einschließlich Kindern. Daher erfasst die App keinerlei personenbezogene Daten von Kindern.</p>
+
+    <h2>6. Änderungen</h2>
+    <p>Wenn sich diese Erklärung ändert, aktualisieren wir diese Seite.</p>
+
+    <h2>7. Kontakt</h2>
+    <p>Bei Fragen zum Datenschutz: <a href="mailto:dscscost@gmail.com">dscscost@gmail.com</a></p>
+  </article>
+
+</main>
+
+<script>
+(function () {
+  var LANGS = [
+    { code: 'ko',     name: '한국어',   html: 'ko' },
+    { code: 'en',     name: 'English',  html: 'en' },
+    { code: 'ja',     name: '日本語',   html: 'ja' },
+    { code: 'es',     name: 'Español',  html: 'es' },
+    { code: 'fr',     name: 'Français', html: 'fr' },
+    { code: 'zhHant', name: '繁體中文', html: 'zh-Hant' },
+    { code: 'de',     name: 'Deutsch',  html: 'de' }
+  ];
+  var STORE = 'defuse_lang';
+  var btn = document.getElementById('langBtn');
+  var label = document.getElementById('langLabel');
+  var menu = document.getElementById('langMenu');
+
+  var check = '<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // 메뉴 항목 생성
+  LANGS.forEach(function (l) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lang-item';
+    b.setAttribute('role', 'option');
+    b.dataset.code = l.code;
+    b.innerHTML = '<span>' + l.name + '</span>' + check;
+    b.addEventListener('click', function () { setLang(l.code); closeMenu(); btn.focus(); });
+    li.appendChild(b);
+    menu.appendChild(li);
+  });
+  var items = menu.querySelectorAll('.lang-item');
+
+  // 기본 언어 = 영어. 사용자가 선택기로 고른 언어만 기억(localStorage), 브라우저 언어 자동 감지는 하지 않는다.
+  function initial() {
+    try {
+      var saved = localStorage.getItem(STORE);
+      if (saved && LANGS.some(function (l) { return l.code === saved; })) return saved;
+    } catch (e) {}
+    return 'en';
+  }
+
+  function setLang(code) {
+    var lang = LANGS.filter(function (l) { return l.code === code; })[0] || LANGS[1];
+    try { localStorage.setItem(STORE, lang.code); } catch (e) {}
+    document.documentElement.setAttribute('lang', lang.html);
+    document.documentElement.setAttribute('data-active', lang.code);
+    label.textContent = lang.name;
+    items.forEach(function (it) {
+      it.setAttribute('aria-selected', it.dataset.code === lang.code ? 'true' : 'false');
+    });
+  }
+
+  function openMenu() {
+    menu.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+    document.addEventListener('click', onOutside, true);
+    document.addEventListener('keydown', onKey);
+  }
+  function closeMenu() {
+    menu.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', onOutside, true);
+    document.removeEventListener('keydown', onKey);
+  }
+  function onOutside(e) { if (!menu.contains(e.target) && !btn.contains(e.target)) closeMenu(); }
+  function onKey(e) {
+    if (e.key === 'Escape') { closeMenu(); btn.focus(); }
+  }
+
+  btn.addEventListener('click', function () {
+    if (menu.classList.contains('open')) closeMenu(); else openMenu();
+  });
+
+  setLang(initial());
+})();
+</script>
 
 </body>
 </html>
